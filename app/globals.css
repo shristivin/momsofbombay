@@ -1,0 +1,188 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-sans);
+  --font-serif: var(--font-serif);
+  --font-heading: var(--font-heading);
+  --font-numbers: var(--font-numbers);
+
+  /* Brand Colors */
+  --color-brand-bg: #FAF8F5;
+  --color-brand-secondary: #F4EFE8;
+  --color-brand-rosegold: #C79A7B;
+  --color-brand-dark: #2F2F2F;
+  --color-brand-grey: #6E6E6E;
+  --color-brand-accent: #B78666;
+  --color-brand-glass: rgba(255, 255, 255, 0.18);
+  --color-brand-glass-border: rgba(255, 255, 255, 0.28);
+
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  --background: #FAF8F5;
+  --foreground: #2F2F2F;
+  --card: #FAF8F5;
+  --card-foreground: #2F2F2F;
+  --popover: #FAF8F5;
+  --popover-foreground: #2F2F2F;
+  
+  /* Primary mapped to Rose Gold */
+  --primary: #C79A7B;
+  --primary-foreground: #FAF8F5;
+  
+  /* Secondary mapped to Secondary Warm Cream */
+  --secondary: #F4EFE8;
+  --secondary-foreground: #2F2F2F;
+  
+  --muted: #F4EFE8;
+  --muted-foreground: #6E6E6E;
+  
+  /* Accent mapped to Accent Copper */
+  --accent: #F4EFE8;
+  --accent-foreground: #B78666;
+  
+  --destructive: #be123c;
+  --destructive-foreground: #FAF8F5;
+  
+  --border: rgba(47, 47, 47, 0.12);
+  --input: rgba(47, 47, 47, 0.12);
+  --ring: #C79A7B;
+  --radius: 0.75rem;
+  
+  /* Fonts mapped from Next layout */
+  --font-sans: var(--font-manrope);
+  --font-serif: var(--font-playfair);
+  --font-heading: var(--font-playfair);
+  --font-numbers: var(--font-dmsans);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground selection:bg-brand-rosegold/30 selection:text-brand-dark antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+  html {
+    @apply scroll-smooth overflow-x-hidden;
+  }
+}
+
+/* Custom Scrollbar (Desktop only to prevent cream vertical track line on mobile) */
+@media (min-width: 1024px) {
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #FAF8F5;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #C79A7B;
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #B78666;
+  }
+}
+
+/* Custom Film Grain Noise Overlay */
+.grain-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  content: "";
+  opacity: 0.028;
+  pointer-events: none;
+  z-index: 9999;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0%200%20200%20200'%20xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter%20id='noiseFilter'%3E%3CfeTurbulence%20type='fractalNoise'%20baseFrequency='0.75'%20numOctaves='3'%20stitchTiles='stitch'/%3E%3C/filter%3E%3Crect%20width='100%25'%20height='100%25'%20filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* Glassmorphism Classes */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+}
+
+.glass-panel-dark {
+  background: rgba(47, 47, 47, 0.65);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Ken Burns Zoom & Crossfade animation utilities */
+@keyframes kenburns {
+  0% {
+    transform: scale(1) translate(0, 0);
+  }
+  50% {
+    transform: scale(1.08) translate(1%, -0.5%);
+  }
+  100% {
+    transform: scale(1) translate(0, 0);
+  }
+}
+
+.animate-kenburns {
+  /* Only run the Ken Burns effect on large screens to reduce repaints on mobile */
+}
+
+@media (min-width: 1024px) {
+  .animate-kenburns {
+    animation: kenburns 30s ease-in-out infinite;
+  }
+}
+
+/* Hide custom cursor on touch devices */
+@media (max-width: 1024px) {
+  .custom-cursor {
+    display: none !important;
+  }
+}
