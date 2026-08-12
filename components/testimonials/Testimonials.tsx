@@ -44,16 +44,18 @@ export default function Testimonials() {
             </h2>
           </div>
 
-          <div className="flex flex-col items-center gap-2 pt-1">
-            <div className="flex gap-1 text-brand-rosegold justify-center">
-              {Array.from({ length: 5 }).map((_, idx) => (
-                <Star key={idx} className="w-4 h-4 fill-brand-rosegold text-brand-rosegold" />
-              ))}
+          {testimonialsData.googleRatingText && (
+            <div className="flex flex-col items-center gap-2 pt-1">
+              <div className="flex gap-1 text-brand-rosegold justify-center">
+                {Array.from({ length: 5 }).map((_, idx) => (
+                  <Star key={idx} className="w-4 h-4 fill-brand-rosegold text-brand-rosegold" />
+                ))}
+              </div>
+              <span className="font-sans text-[10px] sm:text-xs font-semibold text-brand-grey tracking-wider">
+                {testimonialsData.googleRatingText}
+              </span>
             </div>
-            <span className="font-sans text-[10px] sm:text-xs font-semibold text-brand-grey tracking-wider">
-              {testimonialsData.googleRatingText}
-            </span>
-          </div>
+          )}
         </div>
 
         {/* 3-Column Reviews Row */}

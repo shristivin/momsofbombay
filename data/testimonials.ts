@@ -9,7 +9,7 @@ export interface Testimonial {
 export interface TestimonialsData {
   title: string;
   subtitle: string;
- // googleRatingText: string;
+  googleRatingText?: string;
   testimonials: Testimonial[];
 }
 
